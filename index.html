@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mérignac Yoga - Cours de Yoga Iyengar, Hatha, Green Yoga</title>
+    <meta name="description" content="Découvrez nos cours de yoga à Mérignac (Iyengar, Hatha, Green Yoga, Thérapie) pour tous niveaux. Réservez votre séance et trouvez l'équilibre.">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Mérignac Yoga - Votre studio à Mérignac">
+    <meta property="og:description" content="Cours de Yoga Iyengar, Hatha, Green Yoga, individuels et thérapie.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.merignacyoga.fr/">
+    <meta property="og:image" content="https://placehold.co/1200x630/7ba7a3/f7f3f0?text=Mérignac+Yoga">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuration de la palette visuelle (inspirée de merignacyoga.fr) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'], // Police claire et respirante
+                    },
+                    colors: {
+                        // Palette inspirée du site source
+                        'sage': {
+                            light: '#eaf2f1',
+                            DEFAULT: '#7ba7a3', // Vert sauge / Sarcelle doux
+                            dark: '#5f8a87'
+                        },
+                        'cream': '#f7f3f0', // Beige / Crème
+                        'copper': {
+                            DEFAULT: '#d9a05b', // Accent terre/cuivre pour CTA
+                            dark: '#b9854b'
+                        },
+                        'dark': '#333333', // Texte principal
+                        'medium': '#545454' // Texte secondaire
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Styles CSS personnalisés pour les animations et ajustements -->
+    <style>
+        /* Styles de base */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f0; /* bg-cream */
+            color: #333333; /* text-dark */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header fixe avec arrière-plan flouté */
+        .header-sticky {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Styles pour les animations "reveal-on-scroll" */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gestion de la réduction de mouvement */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-on-scroll {
+                transition: none;
+                opacity: 1; /* Visible par défaut si animations désactivées */
+                transform: none;
+            }
+            .smooth-scroll {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Style pour le slider de témoignages */
+        .slider-container {
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* Style pour le "honeypot" anti-spam */
+        .honeypot {
+            position: absolute;
+            left: -5000px;
+            visibility: hidden;
+        }
+
+        /* Vague SVG */
+        .wave-separator {
+            color: #ffffff; /* S'adapte à la section suivante */
+        }
+        
+        /* Contraste et focus visibles pour l'accessibilité */
+        .cta-focus:focus-visible {
+            outline: 2px solid #d9a05b; /* accent-DEFAULT */
+            outline-offset: 2px;
+        }
+    </style>
+
+    <!-- JSON-LD pour le SEO Local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Mérignac Yoga",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "12 Allée des Conviviales",
+        "addressLocality": "Mérignac",
+        "postalCode": "33700",
+        "addressCountry": "FR"
+      },
+      "telephone": "+33663942018",
+      "email": "contact@merignacyoga.fr",
+      "url": "https://www.merignacyoga.fr/",
+      "image": "https://placehold.co/600x400/7ba7a3/f7f3f0?text=Salle+de+Yoga",
+      "description": "Cours de Yoga Iyengar, Hatha, Green Yoga, individuels et thérapie à Mérignac.",
+      "openingHours": "Mo,Tu,We,Th,Fr 09:00-21:00" // Horaire fictif, à ajuster
+    }
+    </script>
+</head>
+<body class="bg-cream text-dark smooth-scroll">
+
+    <!-- ===== HEADER ===== -->
+    <header id="main-header" class="header-sticky fixed top-0 left-0 right-0 z-50 w-full transition-shadow duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#accueil" class="text-2xl font-bold text-sage-dark cta-focus rounded-md" aria-label="Mérignac Yoga - Retour à l'accueil">
+                Mérignac Yoga
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#cours" class="text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Nos Cours</a>
+                <a href="#stages" class="text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Stages</a>
+                <a href="#temoignages" class="text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Témoignages</a>
+                <a href="#contact" class="text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Contact</a>
+                <a href="#reserver" class="bg-copper text-white px-5 py-2 rounded-full font-semibold hover:bg-copper-dark shadow-md transition-all duration-300 transform hover:scale-105 cta-focus">
+                    Réserver un cours
+                </a>
+            </div>
+
+            <!-- Bouton Menu Mobile -->
+            <button id="menu-toggle" class="md:hidden text-dark cta-focus rounded-md" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Menu Mobile (Caché par défaut) -->
+    <div id="mobile-menu" class="md:hidden fixed inset-0 bg-cream z-40 hidden flex-col items-center justify-center space-y-6 text-xl">
+        <button id="menu-close" class="absolute top-8 right-6 text-dark cta-focus rounded-md" aria-label="Fermer le menu">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <a href="#accueil" class="menu-link text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Accueil</a>
+        <a href="#cours" class="menu-link text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Nos Cours</a>
+        <a href="#stages" class="menu-link text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Stages</a>
+        <a href="#temoignages" class="menu-link text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Témoignages</a>
+        <a href="#contact" class="menu-link text-medium hover:text-sage-dark transition-colors cta-focus rounded-md px-2 py-1">Contact</a>
+        <a href="#reserver" class="mt-4 bg-copper text-white px-6 py-3 rounded-full font-semibold shadow-md transition-all duration-300 cta-focus">
+            Réserver un cours
+        </a>
+    </div>
+
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="pt-20"> <!-- Padding top pour compenser le header fixe -->
+
+        <!-- ===== HERO SECTION ===== -->
+        <section id="accueil" class="min-h-screen flex items-center bg-sage-light py-20 md:py-0">
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Colonne Texte -->
+                <div class="text-center md:text-left reveal-on-scroll">
+                    <h1 class="text-4xl md:text-6xl font-bold text-sage-dark leading-tight mb-4">
+                        Respirez, Connectez, Rayonnez.
+                    </h1>
+                    <p class="text-lg text-medium mb-8">
+                        Votre sanctuaire de bien-être à Mérignac. Découvrez le yoga adapté à votre rythme, guidé par des professeurs certifiées.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#reserver" class="bg-copper text-white px-8 py-3 rounded-full font-semibold hover:bg-copper-dark shadow-lg transition-all duration-300 transform hover:scale-105 cta-focus">
+                            Réserver un cours
+                        </a>
+                        <a href="#cours" class="bg-transparent border-2 border-sage-dark text-sage-dark px-8 py-3 rounded-full font-semibold hover:bg-sage-dark hover:text-white transition-all duration-300 cta-focus">
+                            Voir les cours
+                        </a>
+                    </div>
+                </div>
+                <!-- Colonne Image -->
+                <div class="reveal-on-scroll">
+                    <img src="https://placehold.co/600x500/7ba7a3/f7f3f0?text=Ambiance+Yoga+Sereine" 
+                         alt="[Image d'une personne en posture de yoga dans une salle lumineuse]" 
+                         class="rounded-3xl shadow-2xl w-full h-auto object-cover"
+                         loading="eager">
+                </div>
+            </div>
+        </section>
+
+        <!-- Séparateur en vague -->
+        <div class="bg-sage-light">
+            <svg class="wave-separator" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="currentColor" fill-opacity="1" d="M0,192L48,176C96,160,192,128,288,133.3C384,139,480,181,576,186.7C672,192,768,160,864,138.7C960,117,1056,107,1152,122.7C1248,139,1344,181,1392,202.7L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+
+        <!-- ===== PHILOSOPHIE SECTION ===== -->
+        <section id="a-propos" class="bg-white py-20">
+            <div class="container mx-auto px-6 text-center max-w-3xl reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-sage-dark mb-6">Notre Philosophie</h2>
+                <p class="text-lg text-medium leading-relaxed">
+                    Guidés par Hélène, Sylvie et Nathalie, professeurs certifiées, découvrez une approche du yoga authentique et bienveillante. Nous vous accompagnons dans l'apprentissage et le perfectionnement de votre pratique, dans le respect de vos limites, pour un bien-être durable au quotidien.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== COURS SECTION ===== -->
+        <section id="cours" class="py-20 bg-cream">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-sage-dark text-center mb-12 reveal-on-scroll">Découvrez nos cours</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Carte Cours 1: Iyengar -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center reveal-on-scroll transition-transform duration-300 hover:scale-105">
+                        <img src="https://placehold.co/100/7ba7a3/ffffff?text=Iyengar" alt="[Icône ou photo pour Yoga Iyengar]" class="w-20 h-20 rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-sage-dark mb-2">Yoga Iyengar</h3>
+                        <p class="text-medium mb-4">Précision et alignement. Utilisation de supports pour adapter les postures et intensifier l'étirement en toute sécurité.</p>
+                        <a href="#reserver" class="text-copper font-semibold hover:text-copper-dark cta-focus rounded-md">Réserver ce cours &rarr;</a>
+                    </div>
+
+                    <!-- Carte Cours 2: Hatha -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center reveal-on-scroll transition-transform duration-300 hover:scale-105" style="transition-delay: 100ms;">
+                        <img src="https://placehold.co/100/5f8a87/ffffff?text=Hatha" alt="[Icône ou photo pour Hatha Yoga]" class="w-20 h-20 rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-sage-dark mb-2">Hatha Yoga</h3>
+                        <p class="text-medium mb-4">Enchaînement de postures (asanas) tenues, synchronisées avec la respiration (pranayama) pour unifier le corps et l'esprit.</p>
+                        <a href="#reserver" class="text-copper font-semibold hover:text-copper-dark cta-focus rounded-md">Réserver ce cours &rarr;</a>
+                    </div>
+
+                    <!-- Carte Cours 3: Green Yoga -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center reveal-on-scroll transition-transform duration-300 hover:scale-105" style="transition-delay: 200ms;">
+                        <img src="https://placehold.co/100/d9a05b/ffffff?text=Green" alt="[Icône ou photo pour Green Yoga]" class="w-20 h-20 rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-sage-dark mb-2">Green Yoga</h3>
+                        <p class="text-medium mb-4">Une pratique en connexion avec la nature. Cours en extérieur (selon météo) pour se ressourcer pleinement.</p>
+                        <a href="#reserver" class="text-copper font-semibold hover:text-copper-dark cta-focus rounded-md">Réserver ce cours &rarr;</a>
+                    </div>
+
+                    <!-- Carte Cours 4: Individuels -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center reveal-on-scroll transition-transform duration-300 hover:scale-105">
+                        <img src="https://placehold.co/100/7ba7a3/ffffff?text=Solo" alt="[Icône ou photo pour Cours Individuels]" class="w-20 h-20 rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-sage-dark mb-2">Cours Individuels</h3>
+                        <p class="text-medium mb-4">Un accompagnement personnalisé pour débuter, approfondir votre pratique ou répondre à des besoins spécifiques.</p>
+                        <a href="#reserver" class="text-copper font-semibold hover:text-copper-dark cta-focus rounded-md">Réserver ce cours &rarr;</a>
+                    </div>
+
+                    <!-- Carte Cours 5: Yoga Thérapie -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center reveal-on-scroll transition-transform duration-300 hover:scale-105" style="transition-delay: 100ms;">
+                        <img src="https://placehold.co/100/5f8a87/ffffff?text=Thérapie" alt="[Icône ou photo pour Yoga Thérapie]" class="w-20 h-20 rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-sage-dark mb-2">Yoga Thérapie</h3>
+                        <p class="text-medium mb-4">Approche thérapeutique utilisant les outils du yoga pour soulager les maux physiques et psychiques. Sur rendez-vous.</p>
+                        <a href="#reserver" class="text-copper font-semibold hover:text-copper-dark cta-focus rounded-md">Réserver ce cours &rarr;</a>
+                    </div>
+
+                    <!-- Carte Cours 6: Stages -->
+                    <div id="stages" class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center reveal-on-scroll transition-transform duration-300 hover:scale-105" style="transition-delay: 200ms;">
+                        <img src="https://placehold.co/100/d9a05b/ffffff?text=Stages" alt="[Icône ou photo pour Stages & Ateliers]" class="w-20 h-20 rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-sage-dark mb-2">Stages & Ateliers</h3>
+                        <p class="text-medium mb-4">Approfondissez votre pratique lors de nos ateliers thématiques et stages organisés tout au long de l'année.</p>
+                        <a href="#reserver" class="text-copper font-semibold hover:text-copper-dark cta-focus rounded-md">Voir les stages &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROCESSUS 3 ÉTAPES ===== -->
+        <section id="processus" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-sage-dark text-center mb-12 reveal-on-scroll">Votre parcours simplifié</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                    <!-- Étape 1 -->
+                    <div class="reveal-on-scroll">
+                        <div class="bg-sage-light w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <!-- Remplacer par une icône SVG si disponible -->
+                            <span class="text-4xl">🧘</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">1. Découvrir</h3>
+                        <p class="text-medium">Explorez nos différents cours et trouvez celui qui vous correspond.</p>
+                    </div>
+                    <!-- Étape 2 -->
+                    <div class="reveal-on-scroll" style="transition-delay: 150ms;">
+                        <div class="bg-sage-light w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-4xl">📅</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">2. Réserver</h3>
+                        <p class="text-medium">Inscrivez-vous facilement via notre calendrier de réservation en ligne.</p>
+                    </div>
+                    <!-- Étape 3 -->
+                    <div class="reveal-on-scroll" style="transition-delay: 300ms;">
+                        <div class="bg-sage-light w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-4xl">✨</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">3. Pratiquer</h3>
+                        <p class="text-medium">Rejoignez-nous au studio et profitez d'un moment pour vous.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===== RÉSERVATION CTA ===== -->
+        <section id="reserver" class="py-20 bg-sage text-white text-center">
+            <div class="container mx-auto px-6 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Prêt à nous rejoindre ?</h2>
+                <p class="text-lg text-sage-light mb-8 max-w-2xl mx-auto">
+                    Consultez notre calendrier en ligne pour trouver le créneau parfait. Pour toute question ou pour un cours individuel, n'hésitez pas à nous appeler.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#" class="bg-copper text-white px-8 py-3 rounded-full font-semibold hover:bg-copper-dark shadow-lg transition-all duration-300 transform hover:scale-105 cta-focus" target="_blank" rel="noopener noreferrer" aria-label="Accéder au calendrier de réservation (nouvel onglet)">
+                        Voir le calendrier
+                    </a>
+                    <a href="tel:+33663942018" class="bg-white border-2 border-white text-sage-dark px-8 py-3 rounded-full font-semibold hover:bg-transparent hover:text-white transition-all duration-300 cta-focus">
+                        Appeler (06 63 94 20 18)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TÉMOIGNAGES ===== -->
+        <section id="temoignages" class="py-20 bg-cream">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-sage-dark text-center mb-12 reveal-on-scroll">Ce qu'ils en disent</h2>
+                <div class="relative w-full max-w-3xl mx-auto overflow-hidden reveal-on-scroll" id="testimonial-slider">
+                    <!-- Conteneur des slides -->
+                    <div class="flex slider-container">
+                        <!-- Slide 1 (Cécile) -->
+                        <div class="slider-item w-full flex-shrink-0 px-4" role="group" aria-roledescription="slide" aria-label="Témoignage 1 sur 3">
+                            <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                                <p class="text-lg text-medium italic mb-6">"Une salle très agréable [...] Hélène est une excellente prof, très pédagogue, à l'écoute, qui sait s'adapter aux différents niveaux des participants, je recommande vivement !"</p>
+                                <p class="font-bold text-dark">- Cécile P.</p>
+                            </div>
+                        </div>
+                        <!-- Slide 2 (Corinne) -->
+                        <div class="slider-item w-full flex-shrink-0 px-4" role="group" aria-roledescription="slide" aria-label="Témoignage 2 sur 3">
+                             <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                                <p class="text-lg text-medium italic mb-6">"Super cours de yoga, Hélène est très à l'écoute, corrige les postures, donne de bons conseils. Très professionnelle. [...] Je recommande les yeux fermés."</p>
+                                <p class="font-bold text-dark">- Corinne F.</p>
+                            </div>
+                        </div>
+                        <!-- Slide 3 (Flora) -->
+                        <div class="slider-item w-full flex-shrink-0 px-4" role="group" aria-roledescription="slide" aria-label="Témoignage 3 sur 3">
+                             <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                                <p class="text-lg text-medium italic mb-6">"Un vrai moment de détente et de bien être. Hélène est douce, à l'écoute et très professionnelle. On se sent bien dans ce joli studio. Merci Hélène."</p>
+                                <p class="font-bold text-dark">- Flora L.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Contrôles (Dots) -->
+                    <div class="flex justify-center space-x-2 mt-6" id="slider-dots">
+                        <!-- Les points seront générés par JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT & LOCALISATION ===== -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Info Contact -->
+                <div class="reveal-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold text-sage-dark mb-6">Contactez-nous</h2>
+                    <p class="text-lg text-medium mb-6">
+                        Une question ? Envie de réserver un cours individuel ? Nous sommes à votre écoute.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-copper flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                            <div class="text-medium">
+                                <strong class="text-dark">Adresse :</strong><br>
+                                12 Allée des Conviviales, 33700 Mérignac
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-copper flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
+                            <div class="text-medium">
+                                <strong class="text-dark">Téléphone :</strong><br>
+                                <a href="tel:+33663942018" class="hover:text-copper cta-focus rounded-md">06 63 94 20 18</a>
+                            </div>
+                        </div>
+                         <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-copper flex-shrink-0 mt-1" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 10.417l7.997-4.533A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4.533L2 8.118V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+                            <div class="text-medium">
+                                <strong class="text-dark">Email :</strong><br>
+                                <a href="mailto:contact@merignacyoga.fr" class="hover:text-copper cta-focus rounded-md">contact@merignacyoga.fr</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de Contact -->
+                <div class="reveal-on-scroll" style="transition-delay: 150ms;">
+                    <form id="contact-form" class="space-y-4" novalidate>
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-medium">Nom</label>
+                            <input type="text" id="name" name="name" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-copper focus:border-copper cta-focus">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-medium">Email</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-copper focus:border-copper cta-focus">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-medium">Téléphone (Optionnel)</label>
+                            <input type="tel" id="phone" name="phone" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-copper focus:border-copper cta-focus">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-medium">Cours d'intérêt</label>
+                            <select id="subject" name="subject" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-copper focus:border-copper cta-focus">
+                                <option>Question générale</option>
+                                <option>Yoga Iyengar</option>
+                                <option>Hatha Yoga</option>
+                                <option>Green Yoga</option>
+                                <option>Cours Individuel</option>
+                                <option>Yoga Thérapie</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-medium">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-copper focus:border-copper cta-focus"></textarea>
+                        </div>
+                        <!-- Honeypot field -->
+                        <div class="honeypot">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <!-- Messages de statut -->
+                        <div id="form-status" class="hidden text-sm py-2 px-4 rounded-md"></div>
+                        
+                        <div>
+                            <button type="submit" class="w-full bg-copper text-white px-8 py-3 rounded-full font-semibold hover:bg-copper-dark shadow-lg transition-all duration-300 transform hover:scale-105 cta-focus">
+                                Envoyer le message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark text-cream py-16">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Logo & Coords -->
+            <div>
+                <h4 class="text-xl font-bold mb-4">Mérignac Yoga</h4>
+                <p class="text-sm text-gray-300">12 Allée des Conviviales<br>33700 Mérignac</p>
+                <p class="text-sm text-gray-300 mt-2">
+                    <a href="tel:+33663942018" class="hover:text-white cta-focus rounded-md">06 63 94 20 18</a>
+                </p>
+            </div>
+            
+            <!-- Liens Rapides -->
+            <div>
+                <h5 class="font-semibold text-white mb-4">Explorer</h5>
+                <ul class="space-y-2">
+                    <li><a href="#cours" class="text-sm text-gray-300 hover:text-white cta-focus rounded-md">Nos Cours</a></li>
+                    <li><a href="#stages" class="text-sm text-gray-300 hover:text-white cta-focus rounded-md">Stages</a></li>
+                    <li><a href="#reserver" class="text-sm text-gray-300 hover:text-white cta-focus rounded-md">Réservation</a></li>
+                    <li><a href="#contact" class="text-sm text-gray-300 hover:text-white cta-focus rounded-md">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Types de cours -->
+            <div>
+                <h5 class="font-semibold text-white mb-4">Disciplines</h5>
+                <ul class="space-y-2">
+                    <li><span class="text-sm text-gray-300">Yoga Iyengar</span></li>
+                    <li><span class="text-sm text-gray-300">Hatha Yoga</span></li>
+                    <li><span class="text-sm text-gray-300">Green Yoga</span></li>
+                    <li><span class="text-sm text-gray-300">Yoga Thérapie</span></li>
+                </ul>
+            </div>
+
+            <!-- Réseaux (Fictifs si non fournis) -->
+            <div>
+                <h5 class="font-semibold text-white mb-4">Suivez-nous</h5>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-300 hover:text-white cta-focus rounded-full p-1" aria-label="Page Facebook de Mérignac Yoga (lien fictif)">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white cta-focus rounded-full p-1" aria-label="Page Instagram de Mérignac Yoga (lien fictif)">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 16c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm6.4-3.6c-.772 0-1.4.628-1.4 1.4s.628 1.4 1.4 1.4 1.4-.628 1.4-1.4-.628-1.4-1.4-1.4z" clip-rule="evenodd" /></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="container mx-auto px-6 text-center text-gray-400 text-sm mt-12 border-t border-gray-700 pt-8">
+            <p>&copy; 2024 Mérignac Yoga. Tous droits réservés. | <a href="#" class="hover:text-white cta-focus rounded-md">Mentions Légales</a></p>
+        </div>
+    </footer>
+
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // --- Gestion du Menu Mobile ---
+            const menuToggle = document.getElementById('menu-toggle');
+            const menuClose = document.getElementById('menu-close');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuLinks = mobileMenu.querySelectorAll('.menu-link');
+
+            const toggleMenu = (open) => {
+                const isExpanded = open !== undefined ? open : mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isExpanded);
+                mobileMenu.classList.toggle('flex', isExpanded);
+                menuToggle.setAttribute('aria-expanded', isExpanded);
+                if (isExpanded) {
+                    // Mettre le focus sur le bouton de fermeture lors de l'ouverture
+                    menuClose.focus();
+                } else {
+                    // Remettre le focus sur le bouton hamburger lors de la fermeture
+                    menuToggle.focus();
+                }
+            };
+
+            menuToggle.addEventListener('click', () => toggleMenu(true));
+            menuClose.addEventListener('click', () => toggleMenu(false));
+            // Fermer le menu lors du clic sur un lien
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => toggleMenu(false));
+            });
+
+            // --- Animations au défilement (Intersection Observer) ---
+            if (!prefersReducedMotion) {
+                const revealElements = document.querySelectorAll('.reveal-on-scroll');
+                
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    rootMargin: '0px 0px -50px 0px', // Se déclenche un peu avant d'être totalement visible
+                    threshold: 0.1
+                });
+
+                revealElements.forEach(el => {
+                    revealObserver.observe(el);
+                });
+            } else {
+                // Si motion réduite, rendre tout visible immédiatement
+                document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }
+
+            // --- Slider de Témoignages ---
+            const slider = document.getElementById('testimonial-slider');
+            if (slider) {
+                const container = slider.querySelector('.slider-container');
+                const items = slider.querySelectorAll('.slider-item');
+                const dotsContainer = document.getElementById('slider-dots');
+                let currentSlide = 0;
+                let slideInterval;
+                const totalSlides = items.length;
+
+                if (totalSlides > 0) {
+                    // Créer les points (dots)
+                    for (let i = 0; i < totalSlides; i++) {
+                        const dot = document.createElement('button');
+                        dot.classList.add('w-3', 'h-3', 'rounded-full', 'transition-colors', 'cta-focus');
+                        dot.classList.add(i === 0 ? 'bg-copper' : 'bg-gray-300', 'hover:bg-copper/70');
+                        dot.setAttribute('aria-label', `Aller au témoignage ${i + 1}`);
+                        dot.addEventListener('click', () => {
+                            showSlide(i);
+                            resetInterval();
+                        });
+                        dotsContainer.appendChild(dot);
+                    }
+
+                    const dots = dotsContainer.querySelectorAll('button');
+
+                    const showSlide = (index) => {
+                        container.style.transform = `translateX(-${index * 100}%)`;
+                        dots.forEach((dot, i) => {
+                            dot.classList.toggle('bg-copper', i === index);
+                            dot.classList.toggle('bg-gray-300', i !== index);
+                        });
+                        currentSlide = index;
+                    };
+
+                    const nextSlide = () => {
+                        const newIndex = (currentSlide + 1) % totalSlides;
+                        showSlide(newIndex);
+                    };
+
+                    const startInterval = () => {
+                        if (prefersReducedMotion) return;
+                        slideInterval = setInterval(nextSlide, 5000); // Change toutes les 5 secondes
+                    };
+
+                    const resetInterval = () => {
+                        clearInterval(slideInterval);
+                        startInterval();
+                    };
+
+                    slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                    slider.addEventListener('mouseleave', startInterval);
+                    
+                    // Gérer le focus pour l'accessibilité
+                    slider.addEventListener('focusin', () => clearInterval(slideInterval));
+                    slider.addEventListener('focusout', startInterval);
+
+
+                    startInterval();
+                }
+            }
+            
+            // --- Validation du Formulaire de Contact ---
+            const form = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+
+            if(form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Réinitialiser le message de statut
+                    formStatus.classList.add('hidden');
+                    formStatus.textContent = '';
+                    formStatus.classList.remove('bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700');
+
+                    // Validation simple (requis)
+                    const name = form.querySelector('#name').value;
+                    const email = form.querySelector('#email').value;
+                    const message = form.querySelector('#message').value;
+                    const honeypot = form.querySelector('#website').value;
+
+                    if (honeypot) {
+                        // C'est un bot
+                        console.log('Bot detected');
+                        return;
+                    }
+
+                    if (!name || !email || !message) {
+                        formStatus.textContent = 'Veuillez remplir tous les champs obligatoires.';
+                        formStatus.classList.add('bg-red-100', 'text-red-700');
+                        formStatus.classList.remove('hidden');
+                        return;
+                    }
+                    
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                         formStatus.textContent = 'Veuillez entrer une adresse email valide.';
+                        formStatus.classList.add('bg-red-100', 'text-red-700');
+                        formStatus.classList.remove('hidden');
+                        return;
+                    }
+
+                    // Simulation d'envoi
+                    formStatus.textContent = 'Envoi en cours...';
+                    formStatus.classList.add('bg-blue-100', 'text-blue-700');
+                    formStatus.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        // Simuler une réussite
+                        formStatus.textContent = 'Merci ! Votre message a bien été envoyé.';
+                        formStatus.classList.remove('bg-blue-100', 'text-blue-700');
+                        formStatus.classList.add('bg-green-100', 'text-green-700');
+                        form.reset();
+                    }, 1500);
+
+                    // Note: Dans une application réelle, ici on utiliserait fetch() pour envoyer les données
+                    // fetch(form.action, { method: 'POST', body: new FormData(form) })
+                    //   .then(response => ...)
+                    //   .catch(error => ...);
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
